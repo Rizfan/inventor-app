@@ -25,7 +25,7 @@ class StoreTransactionRequest extends FormRequest
             //
             'item_id' => 'required|exists:items,id',
             'user_id' => 'required|exists:users,id',
-            'quantity' => 'required|integer|min:1',
+            'quantity' => 'required|min:1',
             'type' => 'required|in:in,out',
             'transaction_date' => 'required|date',
             'notes' => 'nullable|array',

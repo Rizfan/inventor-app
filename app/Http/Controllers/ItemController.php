@@ -17,7 +17,9 @@ class ItemController extends Controller
     public function index()
     {
         //
-        $items = Item::with('category')->get();
+        $items = Item::with(['category' => function ($query) {
+            $query->withTrashed();
+        }])->get();
 
         $title = 'Delete Data!';
         $text = "Are you sure you want to delete?";
@@ -61,9 +63,15 @@ class ItemController extends Controller
                 )
             );
         } else {
-            $item = Item::create($request->validated());
-            $item->slug = Str::slug($request->name);
-            $item->save();
+            $item = Item::create(
+                array_merge(
+                    $request->all(),
+                    [
+                        'manual_pdf' => null,
+                        'slug' => $slug
+                    ]
+                )
+            );
         }
         Alert::success('Success', 'Item Created Successfully');
         return redirect()->route('items.index');
@@ -75,6 +83,9 @@ class ItemController extends Controller
     public function show(Item $item)
     {
         //
+        $categories = Category::withTrashed()->get();
+        $audits = $item->audits()->get();
+        return view('pages.items.detail', compact('item', 'categories', 'audits'));
     }
 
     /**
@@ -126,7 +137,9 @@ class ItemController extends Controller
     public function recycle()
     {
         //
-        $items = Item::onlyTrashed()->get();
+        $items = Item::with(['category' => function ($query) {
+            $query->withTrashed();
+        }])->onlyTrashed()->get();
         return view('pages.items.recycle', compact('items'));
     }
     public function restore($id)

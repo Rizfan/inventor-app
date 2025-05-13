@@ -14,8 +14,9 @@ use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable
+class User extends Authenticatable implements \OwenIt\Auditing\Contracts\Auditable
 {
+    use \OwenIt\Auditing\Auditable;
     use HasApiTokens;
     use HasUuids;
     use HasRoles;
@@ -71,4 +72,13 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    protected $auditInclude = [
+        'name',
+        'email'
+    ];
+
+    protected $auditExclude = [
+        'password'
+    ];
 }

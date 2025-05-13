@@ -16,7 +16,11 @@ class TransactionController extends Controller
     public function index()
     {
         //
-        $transactions = Transaction::with('user', 'item')->get();
+        $transactions = Transaction::with('user')
+            ->with(['item' => function ($query) {
+                $query->withTrashed();
+            }])
+            ->get();
         $title = 'Delete Data!';
         $text = "Are you sure you want to delete?";
         confirmDelete($title, $text);
@@ -29,7 +33,7 @@ class TransactionController extends Controller
     public function create()
     {
         //
-        $items = Item::all();
+        $items = Item::where('is_active', true)->get();
         return view('pages.transactions.create', compact('items'));
     }
 
@@ -40,11 +44,20 @@ class TransactionController extends Controller
     {
         //
         $request->validated();
-
         $item = Item::find($request->item_id);
-        Item::where('id', $request->item_id)->update([
-            'stock' => $item->stock - $request->quantity,
-        ]);
+        if ($request->type == 'in') {
+            $item->increment('stock', $request->quantity);
+        } else {
+            if ($item->stock < $request->quantity) {
+                Alert::error('Error', 'Stock Not Enough!');
+                return redirect()->back();
+            } else {
+                $item->decrement('stock', $request->quantity);
+            }
+        }
+        $item->save();
+        $transaction = Transaction::create($request->validated());
+        $transaction->save();
 
         Alert::success('Success', 'Transaction Created Successfully');
         return redirect()->route('transactions.index');
@@ -56,7 +69,10 @@ class TransactionController extends Controller
     public function show(Transaction $transaction)
     {
         //
-        return view('pages.transactions.show', compact('transaction'));
+        $items = Item::withTrashed()->get();
+
+        $audits = $transaction->audits()->get();
+        return view('pages.transactions.detail', compact('transaction', 'items', 'audits'));
     }
 
     /**
@@ -87,6 +103,13 @@ class TransactionController extends Controller
     public function destroy(Transaction $transaction)
     {
         //
+        $item = Item::withTrashed()->find($transaction->item_id);
+        if ($transaction->type == 'in') {
+            $item->decrement('stock', $transaction->quantity);
+        } else {
+            $item->increment('stock', $transaction->quantity);
+        }
+        $item->save();
         $transaction->delete();
         Alert::success('Success', 'Transaction Deleted Successfully');
         return redirect()->route('transactions.index');
@@ -95,13 +118,23 @@ class TransactionController extends Controller
     public function recycle()
     {
         //
-        $transactions = Transaction::onlyTrashed()->with('user', 'item')->get();
+        $transactions = Transaction::onlyTrashed()->with('user')
+            ->with(['item' => function ($query) {
+                $query->withTrashed();
+            }])->get();
         return view('pages.transactions.recycle', compact('transactions'));
     }
     public function restore($id)
     {
         //
         $transaction = Transaction::withTrashed()->findOrFail($id);
+        $item = Item::withTrashed()->find($transaction->item_id);
+        if ($transaction->type == 'in') {
+            $item->increment('stock', $transaction->quantity);
+        } else {
+            $item->decrement('stock', $transaction->quantity);
+        }
+        $item->save();
         $transaction->restore();
         Alert::success('Success', 'Transaction Restored Successfully');
         return redirect()->route('transactions.index');

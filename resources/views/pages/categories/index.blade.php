@@ -22,11 +22,6 @@
                             Add Category
                         </x-button>
                     </a>
-                    <a href="{{ route('category.recycle') }}">
-                        <x-button color="warning">
-                            Recyle-bin Categories
-                        </x-button>
-                    </a>
                 </div>
                 @endcan
 
@@ -57,9 +52,12 @@
                             </h6>
                         </td>
                         <td class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent">
+                            <a href="{{route('categories.show',$category)}}">
+                                
                             <h6 class="mb-0 leading-normal text-sm">
                                 {{$category->name}}
                             </h6>
+                            </a>
                         </td>
                         <td class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent">
                             <h6 class="mb-0 leading-normal text-sm">
@@ -67,16 +65,20 @@
                             </h6>
                         </td>
                         <td class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent">
+                            @can('Edit Category')
                             <a href="{{route('categories.edit', $category->id)}}">
                                 <x-small-button color="success" type="button" class="mb-0 leading-normal text-sm">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </x-small-button>
                             </a>
+                            @endcan
+                            @can('Delete Category')
                             <a href="{{route('categories.destroy', $category->id)}}" data-confirm-delete="true">
                                 <x-small-button color="danger" type="button" class="mb-0 leading-normal text-sm">
                                     <i class="fa-solid fa-trash-can"></i>
                                 </x-small-button>
                             </a>
+                            @endcan
                         </td>
                     </tr>
                     @endforeach

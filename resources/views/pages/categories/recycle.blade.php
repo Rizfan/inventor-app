@@ -1,6 +1,7 @@
+@can('Categories Restore')
 <x-main-layout>
     <x-slot name="header">
-        <a href="{{route('categories.index')}}">{{ __('Categories') }}</a> / {{ __('Recycle Bin') }}
+        <a href="{{route('trash.index')}}">{{ __('Trash') }}</a> / {{ __('Categories') }}
     </x-slot>
 
     <div class="relative overflow-hidden flex flex-col min-w-0 break-words bg-white shadow-soft-xl rounded-2xl bg-clip-border">
@@ -51,12 +52,13 @@
                             </h6>
                         </td>
                         <td class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent">
+                            
                             <form action="{{route('category.restore',$category->id)}}" method="post">
                                 @csrf
                                 @method('PUT')
-                                <button type="submit" class="font-semibold text-xs px-4 py-2 rounded-lg bg-gradient-to-tl from-green-400 to-green-600 hover:to-green-500 hover:from-green-500 text-white">
+                                <x-button color="success" type="submit">
                                     Restore
-                                </button>
+                                </x-button>
                             </form>
                         </td>
                     </tr>
@@ -68,3 +70,4 @@
     </div>
 
 </x-main-layout>
+@endcan

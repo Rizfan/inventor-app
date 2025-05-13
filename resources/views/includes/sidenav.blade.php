@@ -11,8 +11,8 @@
     <div class="items-center block w-auto max-h-screen overflow-auto h-sidenav grow basis-full">
         <ul class="flex flex-col pl-0 mb-0">
             <li class="mt-0.5 w-full">
-                <a class="py-2.7 text-sm ease-nav-brand my-0 mx-4 flex items-center whitespace-nowrap px-4 transition-colors @if(request()->is('dashboard')) rounded-lg font-semibold text-slate-700 bg-white shadow-soft-xl @endif" href="/dashboard">
-                    <div class="@if(request()->is('dashboard')) bg-gradient-to-tl from-purple-700 to-pink-500 text-white @endif shadow-soft-2xl mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-white bg-center stroke-0 text-center xl:p-2.5">
+                <a class="py-2.7 text-sm ease-nav-brand my-0 mx-4 flex items-center whitespace-nowrap px-4 transition-colors @if(str_contains(request()->fullUrl(), 'dashboard')) rounded-lg font-semibold text-slate-700 bg-white shadow-soft-xl @endif" href="/admin/dashboard">
+                    <div class=" @if(str_contains(request()->fullUrl(), 'dashboard'))  bg-gradient-to-tl from-purple-700 to-pink-500 text-white @endif shadow-soft-2xl mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-white bg-center stroke-0 text-center xl:p-2.5">
                         <i class="ni ni-tv-2 "></i>
                     </div>
                     <span class="ml-1 duration-300 opacity-100 pointer-events-none ease-soft">Dashboard</span>
@@ -45,7 +45,7 @@
             <li class="mt-0.5 w-full">
                 <a class="py-2.7 text-sm ease-nav-brand my-0 mx-4 flex items-center whitespace-nowrap px-4 transition-colors @if(str_contains(request()->fullUrl(), 'categories')) rounded-lg font-semibold text-slate-700 bg-white shadow-soft-xl @endif" href="{{route('categories.index')}}">
                     <div class="@if(str_contains(request()->fullUrl(), 'categories')) bg-gradient-to-tl from-purple-700 to-pink-500 text-white @endif shadow-soft-2xl mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-white bg-center stroke-0 text-center xl:p-2.5">
-                        <i class="fa fa-users"></i>
+                        <i class="fa fa-list"></i>
                     </div>
                     <span class="ml-1 duration-300 opacity-100 pointer-events-none ease-soft">Categories</span>
                 </a>
@@ -56,9 +56,31 @@
             <li class="mt-0.5 w-full">
                 <a class="py-2.7 text-sm ease-nav-brand my-0 mx-4 flex items-center whitespace-nowrap px-4 transition-colors @if(str_contains(request()->fullUrl(), 'items')) rounded-lg font-semibold text-slate-700 bg-white shadow-soft-xl @endif" href="{{route('items.index')}}">
                     <div class="@if(str_contains(request()->fullUrl(), 'items')) bg-gradient-to-tl from-purple-700 to-pink-500 text-white @endif shadow-soft-2xl mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-white bg-center stroke-0 text-center xl:p-2.5">
-                        <i class="fa fa-users"></i>
+                        <i class="fa-solid fa-box"></i>
                     </div>
                     <span class="ml-1 duration-300 opacity-100 pointer-events-none ease-soft">items</span>
+                </a>
+            </li>
+            @endcan
+
+            @can('Manage Transactions')
+            <li class="mt-0.5 w-full">
+                <a class="py-2.7 text-sm ease-nav-brand my-0 mx-4 flex items-center whitespace-nowrap px-4 transition-colors @if(str_contains(request()->fullUrl(), 'transactions')) rounded-lg font-semibold text-slate-700 bg-white shadow-soft-xl @endif" href="{{route('transactions.index')}}">
+                    <div class="@if(str_contains(request()->fullUrl(), 'transactions')) bg-gradient-to-tl from-purple-700 to-pink-500 text-white @endif shadow-soft-2xl mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-white bg-center stroke-0 text-center xl:p-2.5">
+                        <i class="fa fa-shopping-cart"></i>
+                    </div>
+                    <span class="ml-1 duration-300 opacity-100 pointer-events-none ease-soft">Transactions</span>
+                </a>
+            </li>
+            @endcan
+
+            @can('Audit & Restore')
+            <li class="mt-0.5 w-full">
+                <a class="py-2.7 text-sm ease-nav-brand my-0 mx-4 flex items-center whitespace-nowrap px-4 transition-colors @if(str_contains(request()->fullUrl(), 'trash')) rounded-lg font-semibold text-slate-700 bg-white shadow-soft-xl @endif" href="{{route('trash.index')}}">
+                    <div class="@if(str_contains(request()->fullUrl(), 'trash')) bg-gradient-to-tl from-purple-700 to-pink-500 text-white @endif shadow-soft-2xl mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-white bg-center stroke-0 text-center xl:p-2.5">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </div>
+                    <span class="ml-1 duration-300 opacity-100 pointer-events-none ease-soft">Trash</span>
                 </a>
             </li>
             @endcan

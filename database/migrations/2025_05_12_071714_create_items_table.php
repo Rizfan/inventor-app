@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->integer('stock');
             $table->json('metadata');
-            $table->text('manual_pdf');
+            $table->text('manual_pdf')->nullable();
             $table->boolean('is_active');
             $table->softDeletes();
             $table->timestamps();

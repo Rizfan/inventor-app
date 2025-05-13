@@ -1,7 +1,7 @@
-@can('Manage Roles')
+@can('Edit Role')
 <x-main-layout>
     <x-slot name="header">
-        {{ __('Edit Role') }}
+        <a href="{{route('roles.index')}}">Roles</a> / {{ __('Edit Role') }}
     </x-slot>
 
 
@@ -27,7 +27,7 @@
                         @foreach ($permis[1] as $permission)
 
                         <label class="flex items-center">
-                            <x-checkbox name="permissions[]" :value="$permission->name" :checked="in_array($permission->id, $rolePermissions)" />
+                            <x-checkbox name="permissions[]" :value="$permission->name" :checked="in_array($permission->uuid, $rolePermissions)" />
                             <span class="ms-2 text-sm text-gray-600">{{ $permission->name }}</span>
                         </label>
                         @endforeach

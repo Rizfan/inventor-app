@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             RolePermissionSeeder::class,
+            PermissionForRecycleSeeder::class,
             AdminUserSeeder::class,
         ]);
     }

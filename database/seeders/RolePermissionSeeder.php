@@ -2,9 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Models\Permission;
+use App\Models\Role;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Permission;
-use Spatie\Permission\Models\Role;
+
 
 
 class RolePermissionSeeder extends Seeder
@@ -15,12 +16,13 @@ class RolePermissionSeeder extends Seeder
     public function run(): void
     {
         //
+        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
         $role = Role::create(['name' => 'Administrator']);
         Role::create(['name' => 'Staff']);
 
         $permission = Permission::create(['name' => 'Manage Roles']);
         Permission::create(['name' => 'Create Role']);
-        Permission::create(['name' => 'Edit Role']);
+        $permission2 = Permission::create(['name' => 'Edit Role']);
         Permission::create(['name' => 'Delete Role']);
 
         Permission::create(['name' => 'Manage Users']);
@@ -38,6 +40,12 @@ class RolePermissionSeeder extends Seeder
         Permission::create(['name' => 'Edit Item']);
         Permission::create(['name' => 'Delete Item']);
 
+        Permission::create(['name' => 'Manage Transactions']);
+        Permission::create(['name' => 'Create Transaction']);
+        // Permission::create(['name' => 'Edit Transaction']);
+        Permission::create(['name' => 'Delete Transaction']);
+
         $permission->assignRole($role);
+        $permission2->assignRole($role);
     }
 }

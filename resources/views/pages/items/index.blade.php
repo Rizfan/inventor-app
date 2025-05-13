@@ -22,11 +22,6 @@
                             Add Item
                         </x-button>
                     </a>
-                    <a href="{{ route('item.recycle') }}">
-                        <x-button color="warning">
-                            Recyle-bin Items
-                        </x-button>
-                    </a>
                 </div>
                 @endcan
             </div>
@@ -63,9 +58,11 @@
                             </h6>
                         </td>
                         <td class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent">
-                            <h6 class="mb-0 leading-normal text-sm">
-                                {{$item->name}}
-                            </h6>
+                            <a href="{{route('items.show', $item)}}">
+                                <h6 class="mb-0 leading-normal text-sm">
+                                    {{$item->name}}
+                                </h6>
+                            </a>
                         </td>
                         <td class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent">
                             <h6 class="mb-0 leading-normal text-sm">
@@ -73,40 +70,46 @@
                             </h6>
                         </td>
                         <td class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent">
-                                @if($item->is_active)
-                                <x-chip color="success">
-                                    Active
-                                </x-chip>
-                                @else
-                                <x-chip color="danger">
-                                    Not Active
-                                </x-chip>
-                                @endif
+                            @if($item->is_active)
+                            <x-chip color="success">
+                                Active
+                            </x-chip>
+                            @else
+                            <x-chip color="danger">
+                                Not Active
+                            </x-chip>
+                            @endif
                         </td>
                         <td class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent">
-                            
-                            <form action="{{route('item.updateStatus',$item->id)}}" method="post">
-                                @csrf
-                                @method('PUT')
-                                <x-small-button color="warning" type="submit">
-                                    @if($item->is_active)
-                                    <i class="fa fa-check"></i>
-                                    @else
-                                    <i class="fa fa-x"></i>
-                                    @endif
+                            <div class="flex flex-auto gap-2 justify-center">
+                                @can('Edit Item')
+                                <form action="{{route('item.updateStatus',$item->id)}}" method="post">
+                                    @csrf
+                                    @method('PUT')
+                                    <x-small-button color="warning" type="submit">
+                                        @if($item->is_active)
+                                        <i class="fa fa-x"></i>
+                                        @else
+                                        <i class="fa fa-check"></i>
+                                        @endif
 
-                                </x-small-button>
-                            </form>
-                            <a href="{{route('items.edit', $item->id)}}">
-                                <x-small-button color="success" type="button" class="mb-0 leading-normal text-sm">
-                                    <i class="fa-solid fa-pen-to-square"></i>
-                                </x-small-button>
-                            </a>
-                            <a href="{{route('items.destroy', $item->id)}}" data-confirm-delete="true">
-                                <x-small-button color="danger" type="button" class="mb-0 leading-normal text-sm">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </x-small-button>
-                            </a>
+                                    </x-small-button>
+                                </form>
+                                <a href="{{route('items.edit', $item->id)}}">
+                                    <x-small-button color="success" type="button" class="mb-0 leading-normal text-sm">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </x-small-button>
+                                </a>
+                                @endcan
+                                @can('Delete Item')
+                                <a href="{{route('items.destroy', $item->id)}}" data-confirm-delete="true">
+                                    <x-small-button color="danger" type="button" class="mb-0 leading-normal text-sm">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </x-small-button>
+                                </a>
+                                @endcan
+
+                            </div>
                         </td>
                     </tr>
                     @endforeach

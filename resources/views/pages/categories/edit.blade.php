@@ -1,7 +1,7 @@
-{{-- @can('Create Category') --}}
+@can('Edit Category')
 <x-main-layout>
     <x-slot name="header">
-        {{ __('Category') }}
+        <a href="{{route('categories.index')}}">{{ __('Categories') }}</a> / {{ __('Edit Categories') }}
     </x-slot>
 
     <div class="relative z-0 flex flex-col min-w-0 break-words lg:w-1/2 w-full bg-white border-0 shadow-soft-xl rounded-2xl bg-clip-border">
@@ -37,4 +37,4 @@
         </div>
     </div>
 </x-main-layout>
-{{-- @endcan --}}
+@endcan

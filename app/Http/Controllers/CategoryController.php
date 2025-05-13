@@ -40,9 +40,13 @@ class CategoryController extends Controller
     {
         //
         $request->validated();
-        $category = Category::create($request->validated());
-        $category->slug = Str::slug($request->name);
-        $category->save();
+        $category = Category::create(
+            [
+                'name' => $request->name,
+                'slug' => Str::slug($request->name),
+                'description' => $request->description,
+            ]
+        );
 
         Alert::success('Success', 'Category Created Successfully');
 
@@ -55,6 +59,8 @@ class CategoryController extends Controller
     public function show(Category $category)
     {
         //
+        $audits = $category->audits()->get();
+        return view('pages.categories.detail', compact('category', 'audits'));
     }
 
     /**

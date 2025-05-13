@@ -139,8 +139,11 @@
     </div>
 
     @include('includes.script')
-
+    @if (isset($script))
+        {{ $script }}
+    @endif
     @include('sweetalert::alert')
+    
 
 </body>
 

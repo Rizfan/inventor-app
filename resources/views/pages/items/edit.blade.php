@@ -1,7 +1,7 @@
-@can('Create Item')
+@can('Edit Item')
 <x-main-layout>
     <x-slot name="header">
-        {{ __('Items') }}
+        <a href="{{route('items.index')}}">{{ __('Item') }}</a> / {{ __('Edit Item') }}
     </x-slot>
 
     <div class="relative z-0 flex flex-col min-w-0 break-words w-full bg-white border-0 shadow-soft-xl rounded-2xl bg-clip-border">
