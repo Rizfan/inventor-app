@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\TransactionsExport;
 use App\Models\Transaction;
 use App\Http\Requests\StoreTransactionRequest;
 use App\Http\Requests\UpdateTransactionRequest;
 use App\Models\Item;
+use Maatwebsite\Excel\Facades\Excel;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class TransactionController extends Controller
@@ -113,6 +115,16 @@ class TransactionController extends Controller
         $transaction->delete();
         Alert::success('Success', 'Transaction Deleted Successfully');
         return redirect()->route('transactions.index');
+    }
+
+    /**
+     * Export transactions to Excel
+     */
+    public function export()
+    {
+        //
+        $transactions = Excel::download(new TransactionsExport, 'transactions.xlsx');
+        return $transactions;
     }
 
     public function recycle()

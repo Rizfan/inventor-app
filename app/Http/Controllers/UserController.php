@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\UsersExport;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Imports\UsersImport;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class UserController extends Controller
@@ -72,6 +75,29 @@ class UserController extends Controller
 
         Alert::success('Success', 'User deleted successfully');
         return redirect()->route('users.index');
+    }
+
+    public function import(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|mimes:xlsx,xls,csv|max:512',
+        ]);
+        try {
+            $path = $request->file('file')->store('imports');
+            Excel::queueImport(new UsersImport, $path, 'local');
+
+            Alert::toast('Importing Users', 'info');
+        } catch (\Exception $e) {
+            Alert::error('Error', 'Failed to import users!');
+        }
+        return redirect()->route('users.index');
+    }
+
+    public function export()
+    {
+        // dd("aaaaa");
+        $users = Excel::download(new UsersExport, 'users.xlsx');
+        return $users;
     }
 
     public function restore($id)

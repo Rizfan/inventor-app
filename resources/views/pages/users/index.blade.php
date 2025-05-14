@@ -1,3 +1,4 @@
+@can('Manage Users')
 <x-main-layout>
     <x-slot name="header">
         {{ __('Users') }}
@@ -14,15 +15,25 @@
                     </h2>
                 </div>
 
-                @can('Create User')
                 <div class="flex gap-2">
+                    @can('Create User')
                     <a href="{{ route('users.create') }}">
                         <x-button>
                             Add User
                         </x-button>
                     </a>
+                    <a href="#" onclick="importExcel()">
+                        <x-button color="success">
+                            Import User
+                        </x-button>
+                    </a>
+                    @endcan
+                    <a href="{{ route('user.export') }}">
+                        <x-button color="success">
+                            Export User
+                        </x-button>
+                    </a>
                 </div>
-                @endcan
             </div>
         </div>
 
@@ -83,4 +94,24 @@
 
     </div>
 
+    <x-slot name="script">
+        <script>
+            function importExcel() {
+                Swal.fire({
+                    title: 'Import User',
+                    html: `<form action="{{ route('user.import') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            @method("POST")
+                            <x-input type="file" name="file" class="form-control" accept=".xlsx, .xls, .csv" required/><br>
+                            <x-button type="submit" class=" mt-2">Import</x-button>
+                        </form>`,
+                    showCancelButton: false,
+                    cancelButtonText: 'Close',
+                    showConfirmButton: false,
+                    footer: `<a href="{{asset('assets/excel/Template Import Items.xlsx')}}">Click to download import templates!</a>`
+                });
+            }
+        </script>
+    </x-slot>
 </x-main-layout>
+@endcan

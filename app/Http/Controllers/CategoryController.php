@@ -17,11 +17,12 @@ class CategoryController extends Controller
     {
         //
         $categories = Category::with('items')->get();
+        $isOpen = 0;
 
         $title = 'Delete Data!';
         $text = "Are you sure you want to delete?";
         confirmDelete($title, $text);
-        return view('pages.categories.index', compact('categories'));
+        return view('pages.categories.index', compact('categories', 'isOpen'));
     }
 
     /**

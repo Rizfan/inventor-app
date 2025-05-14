@@ -10,7 +10,7 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('index');
 });
 
 Route::middleware([
@@ -22,6 +22,8 @@ Route::middleware([
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('/admin/users', UserController::class);
+    Route::get('/admin/users/excel/export', [UserController::class, 'export'])->name('user.export');
+    Route::post('/admin/users/excel/import', [UserController::class, 'import'])->name('user.import');
 
     Route::resource('/admin/roles', RoleController::class);
 
@@ -30,9 +32,12 @@ Route::middleware([
 
     Route::put('/admin/items/status/{id}', [ItemController::class, 'updateStatus'])->name('item.updateStatus');
     Route::resource('/admin/items', ItemController::class);
+    Route::get('/admin/items/excel/export', [ItemController::class, 'export'])->name('item.export');
+    Route::post('/admin/items/excel/import', [ItemController::class, 'import'])->name('item.import');
 
 
     Route::resource('/admin/transactions', TransactionController::class);
+    Route::get('/admin/transactions/excel/export', [TransactionController::class, 'export'])->name('transaction.export');
 
     Route::get('/admin/trash', [TrashController::class, 'index'])->name('trash.index');
 

@@ -35,11 +35,14 @@
                             <x-label for="stock" value="{{ __('Stock') }}" />
                             <x-input id="stock" class="block mt-1 w-full" type="text" readonly disabled name="stock" value="{{$item->stock}}" autocomplete="off" placeholder="stock" />
                         </div>
+                        {{-- Type --}}
                         <div class="mb-4">
-                            <x-label for="metadata[color]" value="{{ __('Color') }}" />
-                            <x-input id="metadata[color]" class="block mt-1 w-full" readonly disabled type="text" name="metadata[color]" value="{{$item->metadata['color']}}" autocomplete="off" placeholder="Color" />
+                            <x-label for="type" value="{{ __('Status') }}" />
+                            <x-select id="type" readonly disabled name="type" class="block mt-1 w-full">
+                                <option value="1" @if($item->type == 1) selected @endif>Active</option>
+                                <option value="0" @if($item->type == 0) selected @endif>Inactive</option>
+                            </x-select>
                         </div>
-                        <input type="hidden" name="is_active" value="1">
                     </div>
 
                     <div class="flex-auto lg:w-1/2 w-full lg:ms-4">

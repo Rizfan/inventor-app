@@ -24,39 +24,39 @@
 
     <!-- navbar -->
     @include('includes.navbar-app')
-    
+
     <main class="mt-0 transition-all duration-200 ease-soft-in-out ">
         @if (isset($header))
         <section class="w-full content-center bg-gradient-to-tl from-gray-900 to-slate-800 lg:py-30 py-30" id="hero">
             <div
                 class=" w-10/12 mx-auto space-x-3 flex flex-col justify-between items-center text-center">
                 <h2 class="text-4xl text-white font-bold">
-                @if (isset($header))
+                    @if (isset($header))
                     {{ $header }}
-                @else
+                    @else
                     {{ __('Laravel') }}
-                @endif
+                    @endif
                 </h2>
 
                 <!-- Page Heading -->
                 @if (isset($addOns))
-                    {{ $addOns }}
+                {{ $addOns }}
                 @endif
             </div>
         </section>
-        
+
         @endif
         @include('sweetalert::alert')
 
         {{ $slot }}
 
         <!-- footer -->
-        <footer class="w-full bg-[#1E455A] text-white">
+        <footer class="w-full ">
             <!-- bawah -->
-            <div class="w-full bg-[#1E455A] border-t-2 py-6 text-white">
+            <div class="bg-white border-t-2 py-6 text-black">
                 <div
                     class="flex lg:justify-between justify-center mx-auto items-center lg:flex-row flex-col-reverse  lg:w-10/12 w-11/12">
-                    <h4 class="text-sm text-white">
+                    <h4 class="text-sm text-black">
                         &copy;
                         <script>
                             document.write(new Date().getFullYear() + ",");
@@ -67,8 +67,7 @@
                     <ul class="flex space-x-4 flex-wrap justify-center lg:justify-end lg:mb-0 mb-4">
                         <li><a href="/#hero">Home</a></li>
                         <li><a href="/#about">About Us</a></li>
-                        <li><a href="#class">Class</a></li>
-                        <li><a href="/#faq">FAQ</a></li>
+                        <li><a href="/#contact">FAQ</a></li>
                     </ul>
                 </div>
             </div>
@@ -78,9 +77,9 @@
     </main>
 
     @include('includes.script')
-    
+
     @if (isset($script))
-        {{ $script }}
+    {{ $script }}
     @endif
 </body>
 

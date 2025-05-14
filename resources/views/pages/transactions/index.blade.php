@@ -14,15 +14,20 @@
                     </h2>
                 </div>
 
-                @can('Create Item')
                 <div class="flex gap-2">
+                    @can('Create Item')
                     <a href="{{ route('transactions.create') }}">
                         <x-button>
                             Add Transaction
                         </x-button>
                     </a>
+                    @endcan
+                    <a href="{{ route('transaction.export') }}">
+                        <x-button color="success">
+                            Export Transactions
+                        </x-button>
+                    </a>
                 </div>
-                @endcan
             </div>
         </div>
 
@@ -55,7 +60,7 @@
                         <td class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent">
                             <h6 class="mb-0 leading-normal text-sm">
                                 <a href="{{route('transactions.show',$transaction)}}" class="hover:text-slate-700">
-                                {{$transaction->transaction_date->diffForHumans()}}</a>
+                                    {{$transaction->transaction_date->diffForHumans()}}</a>
                             </h6>
                         </td>
                         <td class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent">

@@ -15,15 +15,26 @@
                     </h2>
                 </div>
 
-                @can('Create Item')
                 <div class="flex gap-2">
+                    @can('Create Item')
                     <a href="{{ route('items.create') }}">
                         <x-button>
                             Add Item
                         </x-button>
                     </a>
+
+                    <a href="#" onclick="importExcel()">
+                        <x-button color="success">
+                            Import Items
+                        </x-button>
+                    </a>
+                    @endcan
+                    <a href="{{ route('item.export') }}">
+                        <x-button color="success">
+                            Export Items
+                        </x-button>
+                    </a>
                 </div>
-                @endcan
             </div>
         </div>
 
@@ -119,5 +130,24 @@
 
     </div>
 
+    <x-slot name="script">
+        <script>
+            function importExcel() {
+                Swal.fire({
+                    title: 'Import Items',
+                    html: `<form action="{{ route('item.import') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            @method("POST")
+                            <x-input type="file" name="file" class="form-control" accept=".xlsx, .xls, .csv" required/><br>
+                            <x-button type="submit" class=" mt-2">Import</x-button>
+                        </form>`,
+                    showCancelButton: false,
+                    cancelButtonText: 'Close',
+                    showConfirmButton: false,
+                    footer: `<a href="{{asset('assets/excel/Template Import Items.xlsx')}}">Click to download import templates!</a>`
+                });
+            }
+        </script>
+    </x-slot>
 </x-main-layout>
 @endcan

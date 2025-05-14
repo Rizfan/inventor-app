@@ -2,12 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\ItemsExport;
 use App\Models\Item;
 use App\Http\Requests\StoreItemRequest;
 use App\Http\Requests\UpdateItemRequest;
+use App\Imports\ItemsImport;
 use App\Models\Category;
+use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Support\Str;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ItemController extends Controller
 {
@@ -130,6 +134,29 @@ class ItemController extends Controller
         $item->is_active = !$item->is_active;
         $item->save();
         Alert::success('Success', 'Item Status Updated Successfully');
+        return redirect()->route('items.index');
+    }
+
+    // export
+    public function export()
+    {
+        //
+        $items = Excel::download(new ItemsExport, 'items.xlsx');
+        return $items;
+    }
+    public function import(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|mimes:xlsx,xls,csv|max:512',
+        ]);
+        try {
+            $path = $request->file('file')->store('imports');
+            Excel::queueImport(new ItemsImport, $path, 'local');
+
+            Alert::toast('Importing Items', 'info');
+        } catch (\Exception $e) {
+            Alert::error('Error', 'Failed to import Items!');
+        }
         return redirect()->route('items.index');
     }
 

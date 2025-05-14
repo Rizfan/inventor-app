@@ -53,10 +53,10 @@
                         </td>
                         <td class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent">
                             <a href="{{route('categories.show',$category)}}">
-                                
-                            <h6 class="mb-0 leading-normal text-sm">
-                                {{$category->name}}
-                            </h6>
+
+                                <h6 class="mb-0 leading-normal text-sm">
+                                    {{$category->name}}
+                                </h6>
                             </a>
                         </td>
                         <td class="p-2 align-middle bg-transparent border-b whitespace-nowrap shadow-transparent">

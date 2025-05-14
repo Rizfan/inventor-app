@@ -28,7 +28,7 @@ class StoreItemRequest extends FormRequest
             'slug' => 'nullable|string|max:255|unique:items,slug',
             'stock' => 'required|integer|min:0',
             'metadata' => 'nullable|array',
-            'manual_pdf' => 'nullable|file|mimes:pdf|max:2048',
+            'manual_pdf' => 'nullable|file|mimes:pdf|max:512|min:100',
             'is_active' => 'required|boolean',
         ];
     }

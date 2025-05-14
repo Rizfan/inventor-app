@@ -18,43 +18,26 @@
                     <div navbar-menu class="items-center flex-grow overflow-ellipsis transition-all duration-500 ease-soft lg-max:max-h-0 basis-full lg:flex lg:basis-auto">
                         <ul class="flex flex-col pl-0 lg:items-center mb-0 list-none lg:flex-row xl:ml-auto w-fit">
                             <li>
-                                <a class="flex items-center px-4 py-2 mr-2 font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-slate-700 lg:px-2" aria-current="page" href="/#hero">
-                                    Beranda
+                                <a class="flex items-center px-4 py-2 mr-2 font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-black lg:px-2" aria-current="page" href="/#hero">
+                                    Home
                                 </a>
                             </li>
                             <li>
-                                <a class="block px-4 py-2 mr-2 font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-slate-700 lg:px-2" aria-current="page" href="/#about">
-                                    Tentang Kami
+                                <a class="block px-4 py-2 mr-2 font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-black lg:px-2" aria-current="page" href="/#about">
+                                    About us
                                 </a>
                             </li>
                             <li>
-                                <a class="block px-4 py-2 mr-2 font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-slate-700 lg:px-2" aria-current="page" href="/#game-component">
-                                    Game Component
-                                </a>
-                            </li>
-                            <li>
-                                <a class="block px-4 py-2 mr-2 font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-slate-700 lg:px-2" aria-current="page" href="/class">
-                                    Leaderboard
-                                </a>
-                            </li>
-                            <li>
-                                <a class="block px-4 py-2 mr-2 font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-slate-700 lg:px-2" aria-current="page" href="/#faq">
-                                    FAQ
+                                <a class="block px-4 py-2 mr-2 font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-black lg:px-2" aria-current="page" href="/#contact">
+                                    Contact Us
                                 </a>
                             </li>
                             @guest
                             <li>
-                                <a href="/login" class="py-2 block font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-slate-700 ">
-                                    <x-outline-button>
-                                        Login
-                                    </x-outline-button>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/register" class="py-2 block font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-slate-700">
-                                    <x-gray-button>
-                                        Register
-                                    </x-gray-button>
+                                <a href="/login" class="py-2 block font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-black">
+                                    <x-button color="dark">
+                                        <span class="px-8">Login</span>
+                                    </x-button>
                                 </a>
                             </li>
                             @else
@@ -63,7 +46,7 @@
                                     <x-slot name="trigger">
 
                                         <span class="inline-flex rounded-md">
-                                            <a a class="flex items-center px-4 py-2 mr-2 font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-slate-700 lg:px-2" aria-current="page" href="#">
+                                            <a a class="flex items-center px-4 py-2 mr-2 font-normal transition-all lg-max:opacity-0 duration-250 ease-soft-in-out text-sm hover:font-bold text-black lg:px-2" aria-current="page" href="#">
                                                 {{ Auth::user()->name }}
 
                                                 <svg class="ms-2 -me-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -93,6 +76,30 @@
                                         @can('Manage Users')
                                         <x-dropdown-link href="{{ route('users.index') }}">
                                             {{ __('Manage Users') }}
+                                        </x-dropdown-link>
+                                        @endcan
+
+                                        @can('Manage Categories')
+                                        <x-dropdown-link href="{{ route('categories.index') }}">
+                                            {{ __('Manage Categories') }}
+                                        </x-dropdown-link>
+                                        @endcan
+
+                                        @can('Manage Items')
+                                        <x-dropdown-link href="{{ route('items.index') }}">
+                                            {{ __('Manage Items') }}
+                                        </x-dropdown-link>
+                                        @endcan
+
+                                        @can('Manage Transactions')
+                                        <x-dropdown-link href="{{ route('transactions.index') }}">
+                                            {{ __('Manage Transactions') }}
+                                        </x-dropdown-link>
+                                        @endcan
+
+                                        @can('Audit & Restore')
+                                        <x-dropdown-link href="{{ route('trash.index') }}">
+                                            {{ __('Trash') }}
                                         </x-dropdown-link>
                                         @endcan
 

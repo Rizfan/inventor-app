@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignUuid('category_id');
             $table->string('name');
             $table->integer('stock');
-            $table->json('metadata');
+            $table->json('metadata')->nullable();
             $table->text('manual_pdf')->nullable();
             $table->boolean('is_active');
             $table->softDeletes();

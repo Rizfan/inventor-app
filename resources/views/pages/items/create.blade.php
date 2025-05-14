@@ -36,11 +36,6 @@
                             <x-label for="stock" value="{{ __('Stock') }}" />
                             <x-input id="stock" class="block mt-1 w-full" type="text" name="stock" :value="old('stock')" autocomplete="off" placeholder="stock" />
                         </div>
-                        {{-- Color --}}
-                        <div class="mb-4">
-                            <x-label for="metadata[color]" value="{{ __('color') }}" />
-                            <x-input id="metadata[color]" class="block mt-1 w-full" type="text" name="metadata[color]" :value="old('metadata[color]')" autocomplete="off" placeholder="Color" />
-                        </div>
                     </div>
                     <div class="flex-auto lg:w-1/2 lg:ms-4 w-full">
                         {{-- Manual book --}}
