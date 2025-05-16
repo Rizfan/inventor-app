@@ -19,6 +19,9 @@ Route::middleware([
     'verified',
 ])->group(function () {
 
+    Route::get('/admin', function () {
+        return redirect()->route('dashboard');
+    });
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('/admin/users', UserController::class);

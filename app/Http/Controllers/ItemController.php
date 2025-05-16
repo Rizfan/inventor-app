@@ -8,6 +8,7 @@ use App\Http\Requests\StoreItemRequest;
 use App\Http\Requests\UpdateItemRequest;
 use App\Imports\ItemsImport;
 use App\Models\Category;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Support\Str;
@@ -15,12 +16,14 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ItemController extends Controller
 {
+    use AuthorizesRequests;
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
         //
+        $this->authorize('Manage Items');
         $items = Item::with(['category' => function ($query) {
             $query->withTrashed();
         }])->get();
@@ -37,6 +40,7 @@ class ItemController extends Controller
     public function create()
     {
         //
+        $this->authorize('Create Item');
         $categories = Category::all();
         return view('pages.items.create', compact('categories'));
     }
@@ -47,6 +51,7 @@ class ItemController extends Controller
     public function store(StoreItemRequest $request)
     {
         //
+        $this->authorize('Create Item');
         // $request->validated();
         $slug = Str::slug($request->name);
         if ($request->hasFile('manual_pdf')) {
@@ -86,6 +91,7 @@ class ItemController extends Controller
      */
     public function show(Item $item)
     {
+        $this->authorize('Manage Items');
         //
         $categories = Category::withTrashed()->get();
         $audits = $item->audits()->get();
@@ -98,6 +104,7 @@ class ItemController extends Controller
     public function edit(Item $item)
     {
         //
+        $this->authorize('Edit Item');
         $categories = Category::all();
         return view('pages.items.edit', compact('item', 'categories'));
     }
@@ -108,10 +115,38 @@ class ItemController extends Controller
     public function update(UpdateItemRequest $request, Item $item)
     {
         //
+        $this->authorize('Edit Item');
         $request->validated();
-        $item->update($request->validated());
-        $item->slug = Str::slug($request->name);
-        $item->save();
+        $slug = Str::slug($request->name);
+
+        if ($request->hasFile('manual_pdf')) {
+            $extention = $request->file('manual_pdf')->extension();
+            $manual_pdfName = $slug . time() . '.' . $extention;
+            $request->validated();
+
+            $request->manual_pdf->move(public_path('uploads/manuals'), $manual_pdfName);
+
+            $item->update(
+                array_merge(
+                    $request->all(),
+                    [
+                        'manual_pdf' => $manual_pdfName,
+                        'slug' => $slug
+                    ]
+                )
+            );
+        } else {
+            $item->update(
+                array_merge(
+                    $request->all(),
+                    [
+                        'manual_pdf' => $item->manual_pdf,
+                        'slug' => $slug
+                    ]
+                )
+            );
+        }
+
         Alert::success('Success', 'Item Updated Successfully');
         return redirect()->route('items.index');
     }
@@ -122,6 +157,7 @@ class ItemController extends Controller
     public function destroy(Item $item)
     {
         //
+        $this->authorize('Delete Item');
         $item->delete();
         Alert::success('Success', 'Item Deleted Successfully');
         return redirect()->route('items.index');
@@ -130,6 +166,7 @@ class ItemController extends Controller
     public function updateStatus($id)
     {
         //
+        $this->authorize('Manage Items');
         $item = Item::findOrFail($id);
         $item->is_active = !$item->is_active;
         $item->save();
@@ -141,11 +178,14 @@ class ItemController extends Controller
     public function export()
     {
         //
+        $this->authorize('Manage Items');
         $items = Excel::download(new ItemsExport, 'items.xlsx');
         return $items;
     }
     public function import(Request $request)
     {
+        //
+        $this->authorize('Create Item');
         $request->validate([
             'file' => 'required|mimes:xlsx,xls,csv|max:512',
         ]);
@@ -164,6 +204,7 @@ class ItemController extends Controller
     public function recycle()
     {
         //
+        $this->authorize('Items Restore');
         $items = Item::with(['category' => function ($query) {
             $query->withTrashed();
         }])->onlyTrashed()->get();
@@ -172,6 +213,7 @@ class ItemController extends Controller
     public function restore($id)
     {
         //
+        $this->authorize('Items Restore');
         $item = Item::withTrashed()->findOrFail($id);
         $item->restore();
         Alert::success('Success', 'Item Restored Successfully');

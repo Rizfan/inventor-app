@@ -8,15 +8,18 @@ use App\Http\Requests\UpdateUserRequest;
 use App\Imports\UsersImport;
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class UserController extends Controller
 {
+    use AuthorizesRequests;
     //
     public function index()
     {
+        $this->authorize('Manage Users');
         $users = User::all();
 
         $title = 'Delete Data!';
@@ -26,11 +29,13 @@ class UserController extends Controller
     }
     public function create()
     {
+        $this->authorize('Create User');
         $roles = Role::all();
         return view('pages.users.create', compact('roles'));
     }
     public function store(StoreUserRequest $request)
     {
+        $this->authorize('Create User');
         $user = User::create($request->all());
         $user->assignRole($request->roles);
 
@@ -40,6 +45,7 @@ class UserController extends Controller
 
     public function show(User $user)
     {
+        $this->authorize('Manage Users');
         $roles = Role::all();
 
         $audits = $user->audits()->get();
@@ -48,12 +54,14 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
+        $this->authorize('Edit User');
         $roles = Role::all();
         return view('pages.users.edit', compact('user', 'roles'));
     }
 
     public function update(UpdateUserRequest $request, User $user)
     {
+        $this->authorize('Edit User');
         $request->validated();
         $user->update(
             [
@@ -71,6 +79,7 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
+        $this->authorize('Delete User');
         $user->delete();
 
         Alert::success('Success', 'User deleted successfully');
@@ -79,6 +88,8 @@ class UserController extends Controller
 
     public function import(Request $request)
     {
+
+        $this->authorize('Manage Users');
         $request->validate([
             'file' => 'required|mimes:xlsx,xls,csv|max:512',
         ]);
@@ -95,6 +106,7 @@ class UserController extends Controller
 
     public function export()
     {
+        $this->authorize('Manage Users');
         // dd("aaaaa");
         $users = Excel::download(new UsersExport, 'users.xlsx');
         return $users;
@@ -102,6 +114,7 @@ class UserController extends Controller
 
     public function restore($id)
     {
+        $this->authorize('Users Restore');
         $user = User::withTrashed()->findOrFail($id);
         $user->restore();
 
@@ -110,6 +123,7 @@ class UserController extends Controller
     }
     public function recycle()
     {
+        $this->authorize('Users Restore');
         $users = User::onlyTrashed()->get();
         return view('pages.users.recycle', compact('users'));
     }

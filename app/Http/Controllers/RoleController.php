@@ -26,7 +26,7 @@ class RoleController extends Controller
     public function create()
     {
 
-        $this->authorize('Manage Roles');
+        $this->authorize('Create Role');
 
         $permissions = [];
         $roles = Permission::where('name', 'like', '%Role%')->get();
@@ -44,7 +44,7 @@ class RoleController extends Controller
 
     public function store(Request $request)
     {
-        $this->authorize('Manage Roles');
+        $this->authorize('Create Role');
         $role = Role::create(['name' => $request->name, 'guard_name' => 'web']);
         $role->syncPermissions($request->permissions);
 
@@ -54,6 +54,7 @@ class RoleController extends Controller
 
     public function show(Role $role)
     {
+        $this->authorize('Manage Roles');
         $permissions = [];
         $roles = Permission::where('name', 'like', '%Role%')->get();
         $users = Permission::where('name', 'like', '%User%')->get();
@@ -73,7 +74,7 @@ class RoleController extends Controller
 
     public function edit(Role $role)
     {
-        $this->authorize('Manage Roles');
+        $this->authorize('Edit Role');
         $permissions = [];
         $roles = Permission::where('name', 'like', '%Role%')->get();
         $users = Permission::where('name', 'like', '%User%')->get();
@@ -93,7 +94,7 @@ class RoleController extends Controller
 
     public function update(Request $request, Role $role)
     {
-        $this->authorize('Manage Roles');
+        $this->authorize('Edit Role');
 
         if ($request->name == 'Administrator') {
             $role->syncPermissions($request->permissions, 'Manage Roles');
@@ -108,7 +109,7 @@ class RoleController extends Controller
 
     public function destroy(Role $role)
     {
-        $this->authorize('Manage Roles');
+        $this->authorize('Delete Role');
         if ($role->name == 'Administrator') {
             Alert::error('Error', 'You cannot delete this role');
             return redirect()->route('roles.index');
@@ -120,7 +121,7 @@ class RoleController extends Controller
 
     public function restore($id)
     {
-        $this->authorize('Manage Roles');
+        $this->authorize('Roles Restore');
         $role = Role::onlyTrashed()->find($id);
         if ($role) {
             $role->restore();
@@ -133,7 +134,7 @@ class RoleController extends Controller
     }
     public function recycle()
     {
-        $this->authorize('Manage Roles');
+        $this->authorize('Roles Restore');
         $roles = Role::onlyTrashed()->get();
         return view('pages.roles.recycle', compact('roles'));
     }

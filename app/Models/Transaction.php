@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Foundation\Auth\Access\Authorizable;
 use OwenIt\Auditing\Contracts\Auditable;
 
 class Transaction extends Model implements Auditable
@@ -13,6 +14,8 @@ class Transaction extends Model implements Auditable
     //
     use HasUuids;
     use SoftDeletes;
+    use Authorizable;
+
     protected $dates = ['deleted_at'];
 
     protected $fillable = [

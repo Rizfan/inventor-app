@@ -7,13 +7,16 @@ use App\Models\Item;
 use App\Models\Role;
 use App\Models\Transaction;
 use App\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class TrashController extends Controller
 {
+    use AuthorizesRequests;
     //
     public function index()
     {
+        $this->authorize('Audit & Restore');
         // Get all the trashed items
         $items = Item::onlyTrashed()->get();
         $users = User::onlyTrashed()->get();

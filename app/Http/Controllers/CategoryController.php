@@ -5,17 +5,20 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class CategoryController extends Controller
 {
+    use AuthorizesRequests;
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
         //
+        $this->authorize('Manage Categories');
         $categories = Category::with('items')->get();
         $isOpen = 0;
 
@@ -31,6 +34,7 @@ class CategoryController extends Controller
     public function create()
     {
         //
+        $this->authorize('Create Category');
         return view('pages.categories.create');
     }
 
@@ -40,6 +44,7 @@ class CategoryController extends Controller
     public function store(StoreCategoryRequest $request)
     {
         //
+        $this->authorize('Create Category');
         $request->validated();
         $category = Category::create(
             [
@@ -60,6 +65,7 @@ class CategoryController extends Controller
     public function show(Category $category)
     {
         //
+        $this->authorize('Manage Categories');
         $audits = $category->audits()->get();
         return view('pages.categories.detail', compact('category', 'audits'));
     }
@@ -70,6 +76,7 @@ class CategoryController extends Controller
     public function edit(Category $category)
     {
         //
+        $this->authorize('Edit Category');
         return view('pages.categories.edit', compact('category'));
     }
 
@@ -79,6 +86,7 @@ class CategoryController extends Controller
     public function update(UpdateCategoryRequest $request, Category $category)
     {
         //
+        $this->authorize('Edit Category');
         $request->validated();
         $category->update($request->validated());
         $category->slug = Str::slug($request->name);
@@ -93,6 +101,7 @@ class CategoryController extends Controller
     public function destroy(Category $category)
     {
         //
+        $this->authorize('Delete Category');
         $category->delete();
         Alert::success('Success', 'Category Deleted Successfully');
 
@@ -103,11 +112,13 @@ class CategoryController extends Controller
     public function recycle()
     {
         //
+        $this->authorize('Categories Restore');
         $categories = Category::onlyTrashed()->get();
         return view('pages.categories.recycle', compact('categories'));
     }
     public function restore($id)
     {
+        $this->authorize('Categories Restore');
         //
         $category = Category::withTrashed()->findOrFail($id);
         $category->restore();
